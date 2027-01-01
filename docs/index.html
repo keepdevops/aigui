@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aigui — Node-based desktop LLM IDE</title>
+  <meta name="description" content="Aigui is a C++ desktop IDE for local GGUF inference: chat, visual graphs, code generation, and UML. Built with CMake, llama.cpp, ImGui, and Metal on macOS. By Bret Kuhne, Coficube LLC." />
+  <meta name="author" content="Bret Kuhne, Coficube LLC" />
+  <link rel="canonical" href="https://keepdevops.github.io/aigui/" />
+  <meta property="og:title" content="Aigui — Node-based desktop LLM IDE" />
+  <meta property="og:description" content="Local-first C++ LLM IDE: ImGui node graphs, chat, code editor, and UML — powered by llama.cpp and GGUF models." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://keepdevops.github.io/aigui/" />
+  <meta property="og:image" content="https://keepdevops.github.io/aigui/assets/mark.svg" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Aigui home">
+        <img src="assets/mark.svg" width="34" height="34" alt="" />
+        Aigui
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Install</a>
+        <a href="https://github.com/keepdevops/aigui">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-plane" aria-hidden="true">
+        <img src="assets/mark.svg" width="512" height="512" alt="" />
+      </div>
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="brand-lockup">
+            <img src="assets/mark.svg" width="64" height="64" alt="" />
+            <span>Aigui</span>
+          </div>
+          <h1 id="hero-title">A node-based LLM IDE on your desktop.</h1>
+          <p class="lede">
+            Chat, visual graphs, code generation, and UML in one local C++ app—GGUF models via llama.cpp, ImGui UI, Metal on macOS.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Install</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/aigui/releases">Releases</a>
+          </div>
+          <p class="owner-line">By <strong>Bret Kuhne</strong>, Coficube LLC · Apache-2.0</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="kicker">Demo</p>
+        <h2 id="demo-title">See it in action.</h2>
+        <p class="section-lead">A short narrated walkthrough of Aigui.</p>
+        <figure class="demo-figure">
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>Node graph, chat, and code generation in the desktop LLM IDE.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">Key features</p>
+        <h2 id="features-title">Built from what the app actually ships.</h2>
+        <p class="section-lead">
+          Every item below maps to the desktop binary and the CMake / llama.cpp / ImGui stack, not a roadmap slide.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Node Editor graphs</h3>
+              <p>Prompt, LLM Inference, Display, Code Generator, and UML-style blocks. Run the graph to stream tokens from LLM Inference; one generation at a time while the embedded engine runs. Code Generator nodes pass Context → Source on Run and do not emit language-specific code there.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>LLM Chat</h3>
+              <p>Multi-thread conversations, recent prompts, model status with <strong>Change</strong> to open Load Model, and <strong>Forge Code</strong> to push fenced blocks into the Code Editor.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Code Editor</h3>
+              <p>Tabs and syntax highlighting (ImGuiColorTextEdit). Optional inline suggestions when a model is loaded. <strong>Build → Deconstruct to Diagram</strong> works on any tab—including default <code>untitled.cpp</code> and <strong>+</strong> tabs—by linking plain tabs to a code document on demand, then building a class diagram or flowchart from C++.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>UML Canvas &amp; PlantUML</h3>
+              <p>Class, flowchart, sequence, and Custom <code>.puml</code> views. Export diagrams. <strong>Build → Generate Code from Diagram…</strong> picks the skeleton language (C++, C, Python, JavaScript, Go); Custom sequence diagrams can emit C++ method skeletons. LLM refine / fix-inconsistency actions route through Chat.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Local GGUF inference</h3>
+              <p>Load any <code>.gguf</code> with <strong>LLM → Load Model…</strong> (native file picker; any folder). Embedded llama.cpp holds one model at a time. CMake enables Metal for llama.cpp on macOS (<code>APPLE</code>). An optional LLM Server URL in Settings is for a future llama-server path.</p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Projects &amp; Simple Mode</h3>
+              <p><code>.aigui</code> projects store the graph, diagram–code-block links, logic documents, chat threads, and LLM settings. Theme and Simple Mode (hides Build) save to a separate preferences file.</p>
+            </div>
+          </li>
+        </ul>
+        <ul class="stack-tags" aria-label="Stack">
+          <li>C++17</li>
+          <li>CMake 3.20+</li>
+          <li>llama.cpp / GGUF</li>
+          <li>ImGui + node editor</li>
+          <li>Metal (macOS)</li>
+          <li>OpenGL</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Load a model → chat or run a graph → forge code and diagrams.</h2>
+        <p class="section-lead">
+          The desktop binary wires ImGui panels to a single in-process llama.cpp engine. Graph runs and chat share that engine; UML and deconstruct paths turn code into diagrams and back.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Load a GGUF</h3>
+            <p>Use <strong>LLM → Load Model…</strong> (or Chat <strong>Change</strong>). That opens a native file picker—choose any <code>.gguf</code> on disk. No fixed models directory is required.</p>
+          </li>
+          <li>
+            <h3>Chat or run a graph</h3>
+            <p>Send multi-thread chat, or connect Prompt → LLM Inference → Display and <strong>Build → Run Graph</strong>. Responses stream; Forge Code opens snippets in the editor.</p>
+          </li>
+          <li>
+            <h3>Deconstruct and generate</h3>
+            <p>Deconstruct C++ from any code tab (including the default <code>untitled.cpp</code> or a new <strong>+</strong> tab) into Node Editor diagrams, view them on the UML Canvas, export <code>.puml</code>, or use <strong>Generate Code from Diagram…</strong> to pick a skeleton language. Custom sequence buffers can emit C++ method skeletons.</p>
+          </li>
+          <li>
+            <h3>Save the session</h3>
+            <p>File → Save As writes a <code>.aigui</code> JSON project (graph, chat threads, LLM settings). Theme and Simple Mode persist separately under the OS prefs path.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="kicker">Install / quick start</p>
+        <h2 id="start-title">Download a release binary, or use the install script.</h2>
+        <p class="section-lead">
+          Prebuilt packages are published on GitHub Releases. Runtime needs OpenGL. On Linux, Mesa and X11 libraries are typical. On macOS, Metal is used for llama.cpp. See the install guide for full system requirements.
+        </p>
+        <div class="commands">
+          <pre class="command"><code><span class="cmt"># Linux: download and install the latest release binary</span>
+curl -fsSL https://raw.githubusercontent.com/keepdevops/aigui/main/install.sh | bash
+
+<span class="cmt"># Or download a package from Releases and extract</span>
+<span class="cmt"># https://github.com/keepdevops/aigui/releases</span></code></pre>
+          <pre class="command"><code><span class="cmt"># After install, run the app, then load a model</span>
+aigui
+<span class="cmt"># In the app: LLM → Load Model… (file picker, any .gguf)</span></code></pre>
+        </div>
+        <p class="quick-note">
+          Install guide: <a href="https://github.com/keepdevops/aigui/blob/main/INSTALL.md">INSTALL.md</a> · Releases: <a href="https://github.com/keepdevops/aigui/releases">github.com/keepdevops/aigui/releases</a>
+        </p>
+        <p style="margin-top:1.5rem">
+          <a class="btn btn-outline" href="https://github.com/keepdevops/aigui/releases">Open Releases</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <img src="assets/mark.svg" width="28" height="28" alt="" />
+            Aigui
+          </a>
+          <p>Node-based desktop LLM IDE. Part of the Coficube ecosystem.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/keepdevops/aigui">GitHub repo</a></li>
+          <li><a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a></li>
+          <li><a href="https://keepdevops.github.io/variosync/">VarioSync</a></li>
+          <li><a href="https://github.com/keepdevops/aigui/blob/main/INSTALL.md">Install docs</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Bret Kuhne, Coficube LLC. Apache-2.0. Third-party libraries retain their own licenses.</p>
+    </div>
+  </footer>
+</body>
+</html>
